@@ -1,0 +1,76 @@
+---
+import "../styles/global.css";
+
+interface Props {
+	title: string;
+	description?: string;
+	keywords?: string;
+	ogImage?: string;
+	canonicalURL?: string;
+}
+
+const { 
+	title, 
+	description = "Online Compass Live - Professional Grade Web Compass. Get accurate directions, find north, and navigate using your phone or browser with our free digital compass tool.",
+	keywords = "online compass, compass, compass rose, how to use a compass, online compass direction, online compass to find north, online compass where is north, magnetic compass live, direction compass live, online compass live, compass live online, compass online, Live compass, Compass direction, Working compass, Online compass Google, Live compass on phone, Compass tool, Compass free, compass ai, compass app, working compass",
+	ogImage = "/web-app-manifest-512x512.png", // Using manifest icon as fallback
+	canonicalURL = Astro.url.href
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+		
+		<!-- Primary Meta Tags -->
+		<title>{title}</title>
+		<meta name="title" content={title} />
+		<meta name="description" content={description} />
+		<meta name="keywords" content={keywords} />
+		<link rel="canonical" href={canonicalURL} />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={Astro.url.href} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL(ogImage, Astro.url)} />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={Astro.url.href} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={new URL(ogImage, Astro.url)} />
+
+		<!-- Icons -->
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="Compass" />
+		<link rel="manifest" href="/site.webmanifest" />
+		
+		<meta name="generator" content={Astro.generator} />
+		
+		<!-- Inter Font -->
+		<link rel="preconnect" href="https://rsms.me/">
+		<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+	</head>
+	<body class="min-h-screen selection:bg-ink selection:text-canvas overflow-x-hidden">
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		font-family: 'Inter', sans-serif;
+	}
+	@supports (font-variation-settings: normal) {
+		:root {
+			font-family: 'Inter var', sans-serif;
+		}
+	}
+</style>

@@ -1,0 +1,76 @@
+---
+const faqs = [
+  {
+    question: "What is a compass?",
+    answer: "A compass is a navigational instrument that shows directions in a frame of reference that is stationary relative to the surface of the Earth. It typically points towards magnetic north, allowing users to determine their orientation and find their way."
+  },
+  {
+    question: "How does a compass work?",
+    answer: "A traditional compass works by detecting the Earth's magnetic field using a magnetized needle. An online compass works using your device's built-in magnetometer, which senses the magnetic field, and an accelerometer to ensure the device is level and providing accurate readings."
+  },
+  {
+    question: "How to use a compass?",
+    answer: "To use a compass, hold it flat in front of you. Rotate your body until the needle aligns with the north marking. The direction you are facing is shown on the compass housing. For an online compass, simply open the tool on your smartphone, hold it flat, and the digital rose will rotate automatically."
+  },
+  {
+    question: "How to read a compass?",
+    answer: "To read a compass, look at the compass rose (the face with directions). The needle (often red-tipped) points to North. Align the 'N' on the dial with the needle. You can then read your heading in degrees or cardinal directions: North (N), East (E), South (S), and West (W)."
+  },
+  {
+    question: "When was the compass invented?",
+    answer: "The magnetic compass was first invented as a device for divination as early as the Chinese Han Dynasty (c. 206 BC). It was later adopted for navigation by the Song Dynasty Chinese during the 11th century, revolutionizing maritime travel."
+  },
+  {
+    question: "What is a compass rose?",
+    answer: "A compass rose is a figure on a compass, map, or nautical chart used to display the orientation of the cardinal directions (North, East, South, and West) and their intermediate points. It serves as a visual guide for orientation."
+  },
+  {
+    question: "What Is the Online Compass?",
+    answer: "The Online Compass is a free, web-based tool that allows you to find your direction using your smartphone, tablet, or computer's internal sensors. It provides a live, accurate digital representation of a traditional magnetic compass without needing to install an app."
+  },
+  {
+    question: "What devices can use this online compass?",
+    answer: "Most modern smartphones (iPhone, Android) and tablets have the necessary magnetometer hardware to use the live compass. Desktop computers can also use it, though they may rely on geolocation and might not show real-time rotation unless equipped with a compass sensor."
+  },
+  {
+    question: "Is The Online Compass Accurate?",
+    answer: "Yes, it is highly accurate on devices with a calibrated magnetometer. Accuracy can be temporarily affected by local magnetic interference from large metal objects or electronics. To improve accuracy, you can move your device in a figure-eight motion to recalibrate the sensors."
+  },
+  {
+    question: "How do I use this free online compass to find north?",
+    answer: "Open onlinecompasslive.com on your device and grant the necessary sensor permissions. Hold your device flat. The compass will automatically rotate, and the 'N' indicator or the red needle tip will point toward magnetic north."
+  },
+  {
+    question: "How to find direction online compass?",
+    answer: "Simply navigate to the Online Compass website on your mobile device. Hold the device flat in your hand. The digital compass rose will rotate as you move. The direction pointing away from you (at the top of your screen) is your current heading."
+  }
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+---
+
+<section class="max-w-4xl px-6 py-12 mx-auto border-t border-ink/10">
+  <h2 class="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+  
+  <div class="space-y-6">
+    {faqs.map(faq => (
+      <div class="bg-canvas border border-ink/5 rounded-xl p-6 shadow-sm">
+        <h3 class="text-xl font-semibold mb-3 text-ink">{faq.question}</h3>
+        <p class="text-ink/80 leading-relaxed">{faq.answer}</p>
+      </div>
+    ))}
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</section>

@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #171717;
+  --color-on-primary: #ffffff;
+  
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-mute: var(--mute);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-canvas: var(--canvas);
+  --color-canvas-soft: var(--canvas-soft);
+  --color-canvas-soft-2: var(--canvas-soft-2);
+  
+  --font-geist: "Geist", "Inter", system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 100px;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --ink: #ffffff;
+    --body: #a1a1a1;
+    --mute: #666666;
+    --hairline: #333333;
+    --hairline-strong: #444444;
+    --canvas: #000000;
+    --canvas-soft: #0a0a0a;
+    --canvas-soft-2: #111111;
+  }
+
+  :root.light {
+    color-scheme: light;
+    --ink: #171717;
+    --body: #4d4d4d;
+    --mute: #888888;
+    --hairline: #ebebeb;
+    --hairline-strong: #a1a1a1;
+    --canvas: #ffffff;
+    --canvas-soft: #fafafa;
+    --canvas-soft-2: #f5f5f5;
+  }
+  
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-geist);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .prose {
+    color: var(--ink) !important;
+  }
+  .prose h1, .prose h2, .prose h3, .prose h4, .prose strong {
+    color: var(--ink) !important;
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .mesh-gradient {
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(80, 227, 194, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(121, 40, 202, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(255, 77, 77, 0.05) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(249, 203, 40, 0.05) 0px, transparent 50%);
+  }
+  .text-display-xl {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 48px;
+    letter-spacing: -2.4px;
+  }
+  .text-display-lg {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 40px;
+    letter-spacing: -1.28px;
+  }
+  .text-caption-mono {
+    font-family: var(--font-geist-mono);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+}

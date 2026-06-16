@@ -158,7 +158,13 @@ const Compass: React.FC = () => {
         )}
 
         <footer className="mt-8 mb-4 text-center text-[10px] font-mono text-mute uppercase tracking-[0.3em] font-bold">
-          Online Compass Live &bull; Precision Navigation
+          <div className="mb-2">Online Compass Live &bull; Precision Navigation</div>
+          <div className="flex justify-center gap-4 tracking-normal normal-case font-medium text-sm">
+            <a href="/about" className="hover:text-ink transition-colors">About</a>
+            <a href="/contact" className="hover:text-ink transition-colors">Contact</a>
+            <a href="/privacy" className="hover:text-ink transition-colors">Privacy</a>
+            <a href="/terms" className="hover:text-ink transition-colors">Terms</a>
+          </div>
         </footer>
       </main>
     </div>

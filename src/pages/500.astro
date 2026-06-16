@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header';
+
+interface Props {
+  error: unknown;
+}
+
+const { error } = Astro.props;
+---
+
+<Layout 
+	title="500 - Server Error | Online Compass Live"
+	description="A server error occurred. We are working to fix it. Return to Online Compass Live for accurate digital navigation."
+>
+	<Header client:load />
+	<main class="flex flex-col items-center justify-center flex-grow px-6 py-24 text-center">
+		<h1 class="text-display-xl mb-4">500</h1>
+		<p class="text-display-lg mb-8 text-mute">Something went wrong on our end.</p>
+		<p class="max-w-md mx-auto mb-12 text-body">
+			Our internal compass hit some interference. We're recalibrating and should be back on track shortly.
+		</p>
+    {import.meta.env.DEV && (
+      <pre class="max-w-2xl mx-auto p-4 rounded-lg bg-canvas-soft border border-hairline text-left overflow-auto text-caption-mono mb-12 text-ink">
+        {error instanceof Error ? error.stack : String(error)}
+      </pre>
+    )}
+		<a 
+			href="/" 
+			class="px-8 py-3 rounded-full border border-hairline text-canvas font-medium transition-opacity hover:opacity-90"
+		>
+			Back to Compass
+		</a>
+	</main>
+</Layout>

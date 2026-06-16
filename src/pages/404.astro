@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header';
+---
+
+<Layout 
+	title="404 - Page Not Found | Online Compass Live"
+	description="The page you are looking for does not exist. Return to Online Compass Live for accurate digital navigation."
+>
+	<Header client:load />
+	<main class="flex flex-col items-center justify-center flex-grow px-6 py-24 text-center">
+		<h1 class="text-display-xl mb-4">404</h1>
+		<p class="text-display-lg mb-8 text-mute">Lost at sea? We couldn't find that page.</p>
+		<p class="max-w-md mx-auto mb-12 text-body">
+			It seems you've wandered off the map. Don't worry, you can always find your way back to north.
+		</p>
+		<a 
+			href="/" 
+			class="px-8 py-3 rounded-full border border-hairline text-canvas font-medium transition-opacity hover:opacity-90"
+		>
+			Back to Compass
+		</a>
+	</main>
+</Layout>

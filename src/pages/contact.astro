@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header';
+---
+
+<Layout 
+	title="Contact Us - Online Compass Live"
+	description="Get in touch with the Online Compass Live team for questions, feedback, or support regarding our digital compass tool."
+>
+	<Header client:load />
+	<main class="flex flex-col items-center">
+		<section class="max-w-4xl px-6 py-12 prose mx-auto w-full">
+			<h1 class="text-3xl font-bold mb-6">Contact Us</h1>
+			
+			<p>
+				Have questions, feedback, or suggestions? We'd love to hear from you! Please reach out to us using the information below.
+			</p>
+
+			<div class="mt-8 space-y-6">
+				<div>
+					<h3 class="text-xl font-semibold">Email</h3>
+					<p class="text-body">support@onlinecompasslive.com</p>
+				</div>
+
+				<div>
+					<h3 class="text-xl font-semibold">Feedback</h3>
+					<p class="text-body">
+						We are constantly working to improve Online Compass Live. If you encounter any issues or have ideas for new features, please let us know.
+					</p>
+				</div>
+
+				<div class="p-6 rounded-xl border border-hairline bg-canvas-soft">
+					<p class="text-sm italic">
+						Note: For technical issues, please include your device model and browser version in your message to help us troubleshoot more effectively.
+					</p>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>

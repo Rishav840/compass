@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header';
+---
+
+<Layout 
+	title="About Us - Online Compass Live"
+	description="Learn more about Online Compass Live, our mission, and how we provide accurate digital navigation tools for everyone."
+>
+	<Header client:load />
+	<main class="flex flex-col items-center">
+		<section class="max-w-4xl px-6 py-12 prose mx-auto">
+			<h1 class="text-3xl font-bold mb-6">About Us</h1>
+			
+			<p>
+				Welcome to <strong>Online Compass Live</strong>, your premier destination for accurate and reliable digital navigation. Our mission is to provide a simple, fast, and professional-grade compass tool that works seamlessly across all devices, ensuring you can find your way wherever you are.
+			</p>
+
+			<h2 class="text-2xl font-semibold mt-8 mb-4">Our Vision</h2>
+			<p>
+				In an increasingly digital world, we believe that essential tools like a compass should be easily accessible to everyone without the need for complex apps or expensive hardware. We envision a world where anyone with a smartphone or browser can navigate with confidence.
+			</p>
+
+			<h2 class="text-2xl font-semibold mt-8 mb-4">Why We Built This</h2>
+			<p>
+				Many existing compass applications are cluttered with ads, require invasive permissions, or are difficult to use. We wanted to create a clean, lightweight alternative that prioritizes user experience and accuracy. Our tool uses the latest browser technologies and device sensors to deliver real-time directional data.
+			</p>
+
+			<h2 class="text-2xl font-semibold mt-8 mb-4">Our Commitment</h2>
+			<ul class="list-disc pl-6 space-y-2">
+				<li><strong>Accuracy:</strong> We continuously refine our algorithms to provide the most precise readings possible.</li>
+				<li><strong>Privacy:</strong> We respect your privacy and do not track your location or store any personal data.</li>
+				<li><strong>Accessibility:</strong> Our tool is designed to be easy to use for everyone, regardless of technical expertise.</li>
+				<li><strong>Free Access:</strong> We are committed to keeping Online Compass Live free for all users.</li>
+			</ul>
+
+			<p class="mt-8">
+				Thank you for choosing Online Compass Live. We hope our tool helps you on your next adventure!
+			</p>
+		</section>
+	</main>
+</Layout>
